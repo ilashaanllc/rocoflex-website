@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Photo } from "@/components/Photo";
 import { CtaBand } from "@/components/CtaBand";
+import { ServicesStack } from "@/components/ServicesStack";
 import { catalogs, SHOWCASE } from "@/lib/catalogs";
-import { CLIENTS, COMPANY, SERVICES } from "@/lib/site";
+import { CLIENTS, COMPANY } from "@/lib/site";
 
 const STATS = [
   { value: "20+", label: "Years of experience" },
@@ -75,32 +76,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Services */}
-      <section aria-labelledby="services-title" className="reveal container-page py-20 md:py-28">
-        <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
-          <div>
+      {/* Services: sticky "fan" of cards, one per service */}
+      <section aria-labelledby="services-title" className="container-page py-20 md:py-28">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+          <div className="reveal lg:sticky lg:top-32 lg:self-start">
             <p className="eyebrow">What we do</p>
             <h2 id="services-title" className="mt-3 text-4xl md:text-5xl">
               One studio, from idea to finished product
             </h2>
+            <p className="mt-5 max-w-sm leading-relaxed text-ink-soft">
+              Design, packaging, apparel and merchandise, handled together so your brand looks the same
+              everywhere it appears.
+            </p>
             <Link href="/about" className="link mt-6 inline-block text-sm">
               About Rocoflex
             </Link>
           </div>
-          <ol className="divide-y divide-line border-y border-line">
-            {SERVICES.map((s, i) => (
-              <li
-                key={s.title}
-                className="group grid gap-2 py-7 transition-colors sm:grid-cols-[64px_1fr_1.2fr] sm:items-baseline sm:gap-6"
-              >
-                <span className="font-serif text-lg text-olive-ink">0{i + 1}</span>
-                <h3 className="text-2xl leading-snug transition-transform duration-300 group-hover:translate-x-1 md:text-3xl">
-                  {s.title}
-                </h3>
-                <p className="leading-relaxed text-ink-soft">{s.text}</p>
-              </li>
-            ))}
-          </ol>
+          <ServicesStack />
         </div>
       </section>
 
