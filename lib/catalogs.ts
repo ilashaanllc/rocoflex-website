@@ -67,7 +67,8 @@ export function galleryImage(slug: string): GalleryImage {
  * page headers). If a catalog is replaced, re-pick slugs here after re-running extract-images.
  */
 export const SHOWCASE = {
-  hero: ["andy-cartwright-p33-1", "milestone-p23-1", "colour-pop-p34-1"],
+  hero: "andy-cartwright-p51-1",
+  heroCaption: "Andy Cartwright Collection",
   collections: {
     "alex-varga": "alex-varga-p46-1",
     "andy-cartwright": "andy-cartwright-p47-1",

@@ -13,8 +13,6 @@ const STATS = [
 ] as const;
 
 export default function HomePage() {
-  const [heroMain, heroTop, heroBottom] = SHOWCASE.hero;
-
   return (
     <>
       {/* Hero */}
@@ -39,26 +37,16 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative grid animate-fade-in grid-cols-[1.35fr_1fr] gap-3 [animation-delay:120ms] sm:gap-4">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-cream">
-              <Photo slug={heroMain} preload sizes="(min-width: 1024px) 330px, 55vw" />
+          <figure className="relative mx-auto w-full max-w-md animate-fade-in [animation-delay:150ms] lg:mr-0">
+            <div aria-hidden="true" className="absolute top-10 -left-3 aspect-[2/3] w-1/2 bg-cream sm:-left-6 md:top-14 md:-left-8" />
+            <div className="relative aspect-[4/5] overflow-hidden bg-cream">
+              <Photo slug={SHOWCASE.hero} preload sizes="(min-width: 1024px) 448px, 90vw" />
             </div>
-            <div className="grid gap-3 pt-10 sm:gap-4 sm:pt-16">
-              <div className="relative aspect-square overflow-hidden rounded-2xl bg-cream">
-                <Photo slug={heroTop} preload sizes="(min-width: 1024px) 240px, 40vw" />
-              </div>
-              <div className="relative aspect-square overflow-hidden rounded-2xl bg-cream">
-                <Photo slug={heroBottom} sizes="(min-width: 1024px) 240px, 40vw" />
-              </div>
-            </div>
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-4 -left-3 flex size-28 flex-col items-center justify-center rounded-full bg-lime text-center text-ink shadow-lg shadow-ink/10 sm:-left-6 sm:size-32"
-            >
-              <span className="font-serif text-4xl leading-none">20+</span>
-              <span className="mt-1 text-[10px] font-medium tracking-[0.18em] uppercase">years</span>
-            </div>
-          </div>
+            <figcaption className="relative mt-5 flex items-center gap-3 text-xs tracking-[0.2em] text-ink-soft uppercase">
+              <span aria-hidden="true" className="h-px w-8 bg-olive" />
+              From the {SHOWCASE.heroCaption}
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -67,9 +55,9 @@ export default function HomePage() {
         <div className="container-page">
         <dl className="grid grid-cols-2 gap-px bg-line lg:grid-cols-4">
           {STATS.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse gap-1 bg-white px-4 py-8 first:pl-0 sm:px-6 md:py-10 [&:nth-child(3)]:pl-0 lg:[&:nth-child(3)]:pl-6">
+            <div key={s.label} className="flex flex-col gap-1 bg-white px-4 py-8 first:pl-0 sm:px-6 md:py-10 [&:nth-child(3)]:pl-0 lg:[&:nth-child(3)]:pl-6">
               <dt className="text-sm text-ink-soft">{s.label}</dt>
-              <dd className="font-serif text-3xl sm:text-4xl md:text-5xl">{s.value}</dd>
+              <dd className="order-first font-serif text-3xl sm:text-4xl md:text-5xl">{s.value}</dd>
             </div>
           ))}
         </dl>
