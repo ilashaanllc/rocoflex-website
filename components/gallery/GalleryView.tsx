@@ -46,7 +46,7 @@ export function GalleryView({ active }: { active: Active }) {
                   }`}
                 >
                   <span className="font-serif text-xl">{c.name}</span>
-                  <span className="text-xs text-ink-soft tabular-nums">{c.count}</span>
+                  <span className="text-xs text-ink-soft tabular-nums">({c.count})</span>
                 </Link>
               </li>
             );
@@ -58,20 +58,16 @@ export function GalleryView({ active }: { active: Active }) {
         const items = byCollection.get(c.slug) ?? [];
         const visible = active === "all" ? items.slice(0, PREVIEW_COUNT) : items;
         const firstSection = c.slug === shown[0].slug;
-        const number = catalogs.findIndex((x) => x.slug === c.slug) + 1;
         return (
           <section key={c.slug} aria-labelledby={`h-${c.slug}`} className="mt-16 first-of-type:mt-10 md:mt-24">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="flex items-baseline gap-4">
-                <span className="font-serif text-xl text-olive-ink">0{number}</span>
-                <div>
-                  <h2 id={`h-${c.slug}`} className="text-4xl md:text-5xl">
-                    {c.name}
-                  </h2>
-                  <p className="mt-2 text-xs tracking-[0.2em] text-ink-soft uppercase">
-                    Collection {c.year} · {items.length} images
-                  </p>
-                </div>
+              <div>
+                <h2 id={`h-${c.slug}`} className="text-4xl md:text-5xl">
+                  {c.name}
+                </h2>
+                <p className="mt-2 text-xs tracking-[0.2em] text-ink-soft uppercase">
+                  Collection {c.year} · {items.length} images
+                </p>
               </div>
               <CatalogDownloadLink catalog={c} label="Download this catalog" />
             </div>
