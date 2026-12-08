@@ -77,7 +77,6 @@ export const SHOWCASE = {
   } satisfies Record<CollectionSlug, string>,
   founder: "andy-cartwright-p57-1",
   about: "andy-cartwright-p63-1",
-  downloads: "milestone-p30-1",
   quote: "andy-cartwright-p58-1",
   profile: "andy-cartwright-p60-1",
 } as const;
