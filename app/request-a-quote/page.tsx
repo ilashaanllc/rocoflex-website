@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ContactDetails } from "@/components/ContactDetails";
 import { PageHeader } from "@/components/PageHeader";
+import { SHOWCASE } from "@/lib/catalogs";
 import { QuoteForm } from "@/components/QuoteForm";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function RequestQuotePage() {
   return (
     <>
-      <PageHeader eyebrow="Contact" title="Request a Quote">
+      <PageHeader eyebrow="Contact" image={SHOWCASE.quote} title="Request a Quote">
         <p>
           <strong className="font-medium text-ink">We ship internationally.</strong> Tell us your
           country and we&apos;ll include shipping in your quote.

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CatalogDownloadLink } from "@/components/CatalogDownloadLink";
 import { PageHeader } from "@/components/PageHeader";
-import { catalogs, COMPANY_PROFILE, formatBytes } from "@/lib/catalogs";
+import { catalogs, COMPANY_PROFILE, formatBytes, SHOWCASE } from "@/lib/catalogs";
 import emblem from "@/public/brand/emblem.png";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ const LARGE_FILE = 50 * 1024 * 1024;
 export default function DownloadsPage() {
   return (
     <>
-      <PageHeader eyebrow="Downloads" title="Catalogs & company profile">
+      <PageHeader eyebrow="Downloads" image={SHOWCASE.downloads} title="Catalogs & company profile">
         <p>
           Full product catalogs as supplied, in PDF. Some files are large, so we recommend
           downloading over Wi-Fi.

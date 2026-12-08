@@ -66,6 +66,34 @@
   }
 }
 
+/*
+ * Scroll reveal: sections fade up as they enter the viewport. Pure CSS (scroll-driven
+ * animations); browsers without support simply show the content, so nothing is ever hidden.
+ */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -90,6 +118,9 @@
 }
 @utility btn-outline {
   @apply btn border border-ink/25 text-ink hover:border-olive hover:text-olive-ink;
+}
+@utility btn-light {
+  @apply btn border border-white/30 text-white hover:border-lime hover:text-lime;
 }
 @utility link {
   @apply text-olive-ink underline decoration-lime decoration-2 underline-offset-4 transition-colors hover:text-ink hover:decoration-olive;

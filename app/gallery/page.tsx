@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/PageHeader";
+import { SHOWCASE } from "@/lib/catalogs";
 import { GalleryFromParams, GalleryView } from "@/components/gallery/GalleryView";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <>
-      <PageHeader eyebrow="Gallery" title="Product collections">
+      <PageHeader eyebrow="Gallery" image={SHOWCASE.gallery} title="Product collections">
         <p>
           A selection of products from our current catalogs. Filter by collection, open any image for
           a closer look, or download the full catalog.

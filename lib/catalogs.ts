@@ -54,3 +54,29 @@ export const COMPANY_PROFILE = {
   href: "/downloads/rocoflex-company-profile.pdf",
   fileName: "rocoflex-company-profile.pdf",
 } as const;
+
+/** Look up a gallery image by slug (e.g. "milestone-p43-1"). Throws at build time if it was removed. */
+export function galleryImage(slug: string): GalleryImage {
+  const img = gallery.find((g) => g.slug === slug);
+  if (!img) throw new Error(`Gallery image "${slug}" not found in data/gallery.json`);
+  return img;
+}
+
+/**
+ * Hand-picked lifestyle photos used as artwork across the site (home hero, collection cards,
+ * page headers). If a catalog is replaced, re-pick slugs here after re-running extract-images.
+ */
+export const SHOWCASE = {
+  hero: ["andy-cartwright-p33-1", "milestone-p23-1", "colour-pop-p34-1"],
+  collections: {
+    "alex-varga": "alex-varga-p46-1",
+    "andy-cartwright": "andy-cartwright-p47-1",
+    "colour-pop": "colour-pop-p04-1",
+    milestone: "milestone-p43-1",
+  } satisfies Record<CollectionSlug, string>,
+  founder: "andy-cartwright-p57-1",
+  about: "andy-cartwright-p63-1",
+  downloads: "milestone-p30-1",
+  quote: "andy-cartwright-p58-1",
+  gallery: "colour-pop-p10-1",
+} as const;

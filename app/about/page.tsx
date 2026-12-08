@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { CtaBand } from "@/components/CtaBand";
 import { PageHeader } from "@/components/PageHeader";
-import { CLIENTS, SHIPPING_LINE, WHY } from "@/lib/site";
+import { SHOWCASE } from "@/lib/catalogs";
+import { CLIENTS, WHY } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHeader eyebrow="About us" title="Over two decades of helping brands look their best">
+      <PageHeader eyebrow="About us" image={SHOWCASE.about} title="Over two decades of helping brands look their best">
         <p>
           Rocoflex is a design studio founded in Harare, Zimbabwe in 2004, specialising in graphic
           design, packaging, corporate wear and corporate gifts. As of 2026 we are based in Fort Worth,
@@ -76,19 +77,7 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="container-page">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-lg bg-cream px-8 py-10 md:flex-row md:items-center md:px-12">
-          <div>
-            <h2 className="text-3xl">{SHIPPING_LINE}</h2>
-            <p className="mt-2 max-w-xl text-ink-soft">
-              Wherever you are, tell us your country and we&apos;ll include shipping in your quote.
-            </p>
-          </div>
-          <Link href="/request-a-quote" className="btn-primary shrink-0">
-            Request a Quote
-          </Link>
-        </div>
-      </section>
+      <CtaBand />
     </>
   );
 }
