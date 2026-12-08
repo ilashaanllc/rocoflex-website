@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { ContactDetails } from "@/components/ContactDetails";
-import { COMPANY_PROFILE } from "@/lib/catalogs";
-import { CLIENTS, SERVICES, WHY } from "@/lib/site";
+import { PageHeader } from "@/components/PageHeader";
+import { COMPANY_PROFILE, SHOWCASE } from "@/lib/catalogs";
+import { CLIENTS, COMPANY, SERVICES, WHY } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Company Profile",
@@ -10,98 +12,148 @@ export const metadata: Metadata = {
   alternates: { canonical: "/company-profile" },
 };
 
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+const SECTIONS = [
+  { id: "about", title: "About Us" },
+  { id: "services", title: "Our Services" },
+  { id: "founder", title: "Our Founder" },
+  { id: "clients", title: "Selected Clients" },
+  { id: "why", title: "Why Rocoflex" },
+  { id: "contact", title: "Contact Us" },
+] as const;
+
+const TIMELINE = [
+  { when: "1992–2001", what: "Mini Katiyo works as a graphic design consultant at Art Corporation, Zimbabwe." },
+  { when: "2004", what: "Rocoflex is founded in Harare, Zimbabwe." },
+  { when: "2026", what: "Rocoflex moves its market to the United States, with a new base in Fort Worth, Texas." },
+] as const;
+
+function Section({ index, children }: { index: number; children: ReactNode }) {
+  const { id, title } = SECTIONS[index];
   return (
-    <section aria-labelledby={id} className="grid gap-4 border-t border-line py-10 md:grid-cols-[220px_1fr] md:gap-10">
-      <h2 id={id} className="text-2xl text-olive-ink md:text-3xl">
+    <section id={id} aria-labelledby={`${id}-title`} className="reveal scroll-mt-28 border-t border-line py-12 md:py-16">
+      <p className="font-serif text-lg text-olive-ink">0{index + 1}</p>
+      <h2 id={`${id}-title`} className="mt-2 text-4xl md:text-5xl">
         {title}
       </h2>
-      <div className="space-y-4 leading-relaxed text-ink-soft">{children}</div>
+      <div className="mt-8">{children}</div>
     </section>
   );
 }
 
 export default function CompanyProfilePage() {
   return (
-    <article className="container-page max-w-4xl py-14 md:py-20">
-      <header className="animate-fade-in">
-        <p className="eyebrow">Company profile</p>
-        <h1 className="mt-3 text-4xl md:text-6xl">Rocoflex Company Profile</h1>
+    <>
+      <PageHeader eyebrow="Company profile" title="Rocoflex Company Profile" image={SHOWCASE.profile}>
+        <p>
+          Who we are, what we do and who we have worked with: the full company profile, on one page.
+        </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href={COMPANY_PROFILE.href} download={COMPANY_PROFILE.fileName} className="btn-primary">
-            <DownloadIcon /> Download company profile (PDF)
+            <DownloadIcon /> Download PDF
           </a>
           <a href={COMPANY_PROFILE.href} target="_blank" rel="noopener" className="btn-outline">
             Open in browser
           </a>
         </div>
-      </header>
+      </PageHeader>
 
-      <div className="mt-14">
-        <Section id="about" title="About Us">
-          <p>
-            Rocoflex (Pvt) Ltd is a design studio founded in Harare, Zimbabwe, specialising in graphic
-            design, corporate wear, corporate gifts and packaging. Established in 2004, the company
-            brings more than two decades of experience to helping organisations present their brands
-            clearly and consistently.
-          </p>
-          <p>
-            As of 2026, Rocoflex has moved its market to the United States, with a new base in Fort
-            Worth, Texas. We continue to serve clients internationally.
-          </p>
-        </Section>
-
-        <Section id="services" title="Our Services">
-          <ul className="space-y-3">
-            {SERVICES.map((s) => (
-              <li key={s.title}>
-                <strong className="font-medium text-ink">
-                  {s.title === "Corporate gifts & promotional merchandise"
-                    ? "Corporate gifts and promotional merchandise"
-                    : s.title}
-                  :
-                </strong>{" "}
-                {s.text.charAt(0).toLowerCase() + s.text.slice(1)}
+      <div className="container-page grid gap-10 py-6 md:py-10 lg:grid-cols-[220px_1fr] lg:gap-20">
+        {/* Contents: sticky on desktop, a compact row of links on mobile */}
+        <nav aria-label="Contents" className="lg:sticky lg:top-32 lg:self-start lg:pt-16">
+          <p className="eyebrow">Contents</p>
+          <ol className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm lg:flex-col lg:gap-3">
+            {SECTIONS.map((s, i) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className="group flex items-baseline gap-3 text-ink-soft transition-colors hover:text-olive-ink">
+                  <span className="font-serif text-olive-ink">0{i + 1}</span>
+                  <span className="border-b border-transparent group-hover:border-lime">{s.title}</span>
+                </a>
               </li>
             ))}
-          </ul>
-        </Section>
+          </ol>
+        </nav>
 
-        <Section id="founder" title="Our Founder">
-          <p>
-            Mini Katiyo is the owner of Rocoflex and a qualified graphic designer. She worked as a
-            graphic design consultant at Art Corporation in Zimbabwe from 1992 to 2001, and went on to
-            start Rocoflex in 2004. She carries multiple endorsements across design, packaging,
-            marketing and customer service.
-          </p>
-        </Section>
+        <article className="max-w-3xl">
+          <Section index={0}>
+            <div className="space-y-5 text-lg leading-relaxed text-ink-soft">
+              <p className="font-serif text-2xl leading-snug text-ink md:text-3xl">
+                A design studio founded in Harare, Zimbabwe, specialising in graphic design, corporate
+                wear, corporate gifts and packaging.
+              </p>
+              <p>
+                {COMPANY.formerName} was established in {COMPANY.founded} and brings more than two
+                decades of experience to helping organisations present their brands clearly and
+                consistently.
+              </p>
+              <p>
+                As of 2026, Rocoflex has moved its market to the United States, with a new base in Fort
+                Worth, Texas. We continue to serve clients internationally.
+              </p>
+            </div>
+          </Section>
 
-        <Section id="clients" title="Selected Clients">
-          <p>Our experience includes work with:</p>
-          <ul className="list-disc space-y-1 pl-5 marker:text-lime">
-            {CLIENTS.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-          <p>We have also worked with a range of other companies.</p>
-        </Section>
+          <Section index={1}>
+            <ul className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2">
+              {SERVICES.map((s, i) => (
+                <li key={s.title} className="bg-white p-6 md:p-8">
+                  <span className="font-serif text-olive-ink">0{i + 1}</span>
+                  <h3 className="mt-2 text-2xl leading-snug">{s.title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink-soft">{s.text}</p>
+                </li>
+              ))}
+            </ul>
+          </Section>
 
-        <Section id="why" title="Why Rocoflex">
-          <ul className="space-y-3">
-            {WHY.map((w) => (
-              <li key={w.title}>
-                <strong className="font-medium text-ink">{w.title}:</strong>{" "}
-                {w.text.charAt(0).toLowerCase() + w.text.slice(1)}
-              </li>
-            ))}
-          </ul>
-        </Section>
+          <Section index={2}>
+            <p className="text-lg leading-relaxed text-ink-soft">
+              {COMPANY.contactPerson} is the owner of Rocoflex and a qualified graphic designer. She
+              carries multiple endorsements across design, packaging, marketing and customer service.
+            </p>
+            <ol className="mt-10 border-l border-line">
+              {TIMELINE.map((t) => (
+                <li key={t.when} className="relative pb-8 pl-8 last:pb-0">
+                  <span aria-hidden="true" className="absolute top-2 -left-[5px] size-2.5 rounded-full bg-lime" />
+                  <p className="font-serif text-2xl text-olive-ink">{t.when}</p>
+                  <p className="mt-1 leading-relaxed text-ink-soft">{t.what}</p>
+                </li>
+              ))}
+            </ol>
+          </Section>
 
-        <Section id="contact" title="Contact Us">
-          <ContactDetails showPerson className="text-ink" />
-        </Section>
+          <Section index={3}>
+            <p className="text-ink-soft">Our experience includes work with:</p>
+            <ul className="mt-4 divide-y divide-line border-y border-line">
+              {CLIENTS.map((c) => (
+                <li key={c} className="py-4 font-serif text-2xl md:text-3xl">
+                  {c}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-ink-soft">We have also worked with a range of other companies.</p>
+          </Section>
+
+          <Section index={4}>
+            <ul className="grid gap-8 sm:grid-cols-3">
+              {WHY.map((w) => (
+                <li key={w.title} className="border-t-2 border-lime pt-5">
+                  <h3 className="text-2xl">{w.title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink-soft">{w.text}</p>
+                </li>
+              ))}
+            </ul>
+          </Section>
+
+          <Section index={5}>
+            <div className="grid gap-8 bg-cream-soft p-8 sm:grid-cols-[1fr_auto] sm:items-end md:p-10">
+              <ContactDetails showPerson className="text-ink" />
+              <a href={COMPANY_PROFILE.href} download={COMPANY_PROFILE.fileName} className="btn-primary">
+                <DownloadIcon /> Download PDF
+              </a>
+            </div>
+          </Section>
+        </article>
       </div>
-    </article>
+    </>
   );
 }
 

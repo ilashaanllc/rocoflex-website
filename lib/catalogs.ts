@@ -80,4 +80,5 @@ export const SHOWCASE = {
   downloads: "milestone-p30-1",
   quote: "andy-cartwright-p58-1",
   gallery: "colour-pop-p10-1",
+  profile: "andy-cartwright-p60-1",
 } as const;

@@ -27,10 +27,13 @@ export function GalleryView({ active }: { active: Active }) {
   const shown = active === "all" ? catalogs : catalogs.filter((c) => c.slug === active);
 
   return (
-    <div className="container-page py-10 md:py-14">
-      <nav aria-label="Filter by collection" className="sticky top-16 z-30 -mx-5 bg-white/90 px-5 py-3 backdrop-blur md:top-20 md:mx-0 md:px-0">
-        <ul className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
-          {[{ slug: "all" as const, name: "All" }, ...catalogs].map((c) => {
+    <div className="container-page pb-10 md:pb-14">
+      <nav
+        aria-label="Filter by collection"
+        className="sticky top-16 z-30 -mx-5 border-b border-line bg-white/90 px-5 backdrop-blur md:top-20 md:mx-0 md:px-0"
+      >
+        <ul className="flex gap-7 overflow-x-auto [scrollbar-width:none] md:gap-10">
+          {[{ slug: "all" as const, name: "All", count: gallery.length }, ...catalogs.map((c) => ({ slug: c.slug, name: c.name, count: byCollection.get(c.slug)?.length ?? 0 }))].map((c) => {
             const isActive = active === c.slug;
             return (
               <li key={c.slug} className="shrink-0">
@@ -38,13 +41,12 @@ export function GalleryView({ active }: { active: Active }) {
                   href={c.slug === "all" ? "/gallery" : `/gallery?collection=${c.slug}`}
                   scroll={false}
                   aria-current={isActive ? "page" : undefined}
-                  className={`inline-flex min-h-10 items-center rounded-full border px-4 text-sm transition-colors ${
-                    isActive
-                      ? "border-lime bg-lime text-ink"
-                      : "border-ink/15 text-ink-soft hover:border-olive hover:text-olive-ink"
+                  className={`relative inline-flex min-h-14 items-baseline gap-1.5 pt-4 text-sm transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:transition-colors ${
+                    isActive ? "text-ink after:bg-lime" : "text-ink-soft after:bg-transparent hover:text-olive-ink"
                   }`}
                 >
-                  {c.name}
+                  <span className="font-serif text-xl">{c.name}</span>
+                  <span className="text-xs text-ink-soft tabular-nums">{c.count}</span>
                 </Link>
               </li>
             );
@@ -56,49 +58,62 @@ export function GalleryView({ active }: { active: Active }) {
         const items = byCollection.get(c.slug) ?? [];
         const visible = active === "all" ? items.slice(0, PREVIEW_COUNT) : items;
         const firstSection = c.slug === shown[0].slug;
+        const number = catalogs.findIndex((x) => x.slug === c.slug) + 1;
         return (
-          <section key={c.slug} aria-labelledby={`h-${c.slug}`} className="mt-10 first-of-type:mt-6">
-            <div className="flex flex-col justify-between gap-3 border-b border-line pb-4 sm:flex-row sm:items-end">
-              <div>
-                <h2 id={`h-${c.slug}`} className="text-3xl md:text-4xl">
-                  {c.name}
-                </h2>
-                <p className="mt-1 text-sm text-ink-soft">
-                  {c.year} · {items.length} images
-                </p>
+          <section key={c.slug} aria-labelledby={`h-${c.slug}`} className="mt-16 first-of-type:mt-10 md:mt-24">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="flex items-baseline gap-4">
+                <span className="font-serif text-xl text-olive-ink">0{number}</span>
+                <div>
+                  <h2 id={`h-${c.slug}`} className="text-4xl md:text-5xl">
+                    {c.name}
+                  </h2>
+                  <p className="mt-2 text-xs tracking-[0.2em] text-ink-soft uppercase">
+                    Collection {c.year} · {items.length} images
+                  </p>
+                </div>
               </div>
               <CatalogDownloadLink catalog={c} label="Download this catalog" />
             </div>
 
-            <ul className="mt-6 columns-1 gap-4 sm:columns-2 lg:columns-3">
+            <ul className="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3">
               {visible.map((img, i) => (
-                <li key={img.slug} className="mb-4 break-inside-avoid">
+                <li key={img.slug} className="mb-5 break-inside-avoid">
                   <button
                     type="button"
                     onClick={() => setOpen({ collection: c.slug, index: i })}
-                    className="group block w-full text-left"
+                    className="group relative block w-full overflow-hidden bg-cream text-left"
                     aria-label={`Enlarge: ${img.alt}`}
                   >
-                    <span className="block overflow-hidden rounded-md bg-cream">
-                      <Image
-                        src={img.src}
-                        alt={img.alt}
-                        width={img.width}
-                        height={img.height}
-                        sizes="(min-width: 1024px) 370px, (min-width: 640px) 46vw, 92vw"
-                        preload={firstSection && i < 3}
-                        className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      width={img.width}
+                      height={img.height}
+                      sizes="(min-width: 1024px) 370px, (min-width: 640px) 46vw, 92vw"
+                      preload={firstSection && i < 3}
+                      className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 flex items-end justify-end bg-linear-to-t from-ink/45 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    >
+                      <span className="flex size-10 items-center justify-center rounded-full bg-white/90 text-ink">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                          <path d="M4 10V4h6M20 14v6h-6M4 4l6 6M20 20l-6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </span>
                     </span>
-                    <span className="mt-1.5 block text-xs tracking-wide text-ink-soft">{c.name}</span>
                   </button>
                 </li>
               ))}
             </ul>
             {visible.length < items.length && (
-              <Link href={`/gallery?collection=${c.slug}`} className="btn-outline mt-2">
-                View all {items.length} {c.name} images
-              </Link>
+              <div className="mt-4 flex justify-center">
+                <Link href={`/gallery?collection=${c.slug}`} className="btn-outline">
+                  View all {items.length} {c.name} images <span aria-hidden="true">→</span>
+                </Link>
+              </div>
             )}
           </section>
         );
