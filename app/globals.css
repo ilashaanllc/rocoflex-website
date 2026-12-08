@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/*
+ * Brand tokens sampled from Logo Final.jpg.
+ * - lime  #9CBE45  primary accent (buttons, small accents; never as text on white)
+ * - olive #687B2C  darker accent, hover states (4.7:1 on white)
+ * - olive-ink #536322  green for text-sized links/labels (6.6:1 on white, 5.6:1 on cream)
+ * - cream #F3EDD3  section backgrounds, cards
+ * - ink   #262221  body text, wordmark
+ */
+@theme {
+  --color-lime: #9cbe45;
+  --color-olive: #687b2c;
+  --color-olive-ink: #536322;
+  --color-cream: #f3edd3;
+  --color-cream-soft: #f9f6ea;
+  --color-ink: #262221;
+  --color-ink-soft: #4f4a47;
+  --color-line: #e6e1d3;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+
+  --animate-fade-in: fade-in 0.6s ease-out both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: #fff;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  ::selection {
+    background: var(--color-cream);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility eyebrow {
+  @apply text-xs font-medium tracking-[0.2em] text-olive-ink uppercase;
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium transition-colors duration-200;
+}
+@utility btn-primary {
+  @apply btn bg-lime text-ink hover:bg-olive hover:text-white;
+}
+@utility btn-outline {
+  @apply btn border border-ink/25 text-ink hover:border-olive hover:text-olive-ink;
+}
+@utility link {
+  @apply text-olive-ink underline decoration-lime decoration-2 underline-offset-4 transition-colors hover:text-ink hover:decoration-olive;
+}
+@utility field {
+  @apply w-full rounded-md border border-ink/20 bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-soft/60 transition-colors focus:border-olive focus:outline-none focus-visible:outline-2 focus-visible:outline-olive aria-[invalid=true]:border-red-700;
+}

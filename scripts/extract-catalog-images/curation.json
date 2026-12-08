@@ -1,0 +1,37 @@
+{
+  "_comment": "Review step. Images listed in 'exclude' (by slug, without .webp) are dropped on every run; 'skipPages' skips whole pages. Edit after looking at public/gallery/<collection>/ and re-run the script.",
+  "alex-varga": {
+    "exclude": [
+      "alex-varga-p05-1", "alex-varga-p09-1", "alex-varga-p11-1", "alex-varga-p13-1",
+      "alex-varga-p22-1", "alex-varga-p25-1", "alex-varga-p35-1", "alex-varga-p36-1",
+      "alex-varga-p37-1", "alex-varga-p39-1", "alex-varga-p43-1", "alex-varga-p44-1",
+      "alex-varga-p46-2", "alex-varga-p61-1", "alex-varga-p03-1"
+    ]
+  },
+  "andy-cartwright": {
+    "skipPages": [3, 68],
+    "exclude": [
+      "andy-cartwright-p02-1", "andy-cartwright-p02-2", "andy-cartwright-p02-3",
+      "andy-cartwright-p02-4", "andy-cartwright-p02-5", "andy-cartwright-p02-6",
+      "andy-cartwright-p04-1", "andy-cartwright-p07-1", "andy-cartwright-p09-1",
+      "andy-cartwright-p09-2", "andy-cartwright-p13-1", "andy-cartwright-p19-1",
+      "andy-cartwright-p19-2", "andy-cartwright-p25-3", "andy-cartwright-p28-1",
+      "andy-cartwright-p31-1", "andy-cartwright-p32-1", "andy-cartwright-p35-1",
+      "andy-cartwright-p40-1", "andy-cartwright-p43-1", "andy-cartwright-p45-2",
+      "andy-cartwright-p48-1", "andy-cartwright-p53-1", "andy-cartwright-p53-2",
+      "andy-cartwright-p53-3", "andy-cartwright-p53-4", "andy-cartwright-p53-5",
+      "andy-cartwright-p53-6", "andy-cartwright-p56-1", "andy-cartwright-p62-1",
+      "andy-cartwright-p65-1", "andy-cartwright-p65-2"
+    ]
+  },
+  "colour-pop": {
+    "exclude": []
+  },
+  "milestone": {
+    "skipPages": [48, 49],
+    "exclude": [
+      "milestone-p15-1", "milestone-p16-1", "milestone-p24-1", "milestone-p40-1",
+      "milestone-p21-1", "milestone-p29-1", "milestone-p37-1", "milestone-p45-1"
+    ]
+  }
+}
