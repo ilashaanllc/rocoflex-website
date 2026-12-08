@@ -52,7 +52,7 @@ upload. The saved URL is Blob's `downloadUrl`, served with `Content-Disposition:
 
 1. Put the PDF in `Catalogs/`.
 2. New collection? Add an entry to `data/catalogs.json` (slug, name, title, year, sourceFile, fileName),
-   add the slug to `CollectionSlug` in `lib/catalogs.ts` and to `COLLECTION_OPTIONS` in `lib/quote.ts`,
+   add the slug to `CollectionSlug` in `lib/catalogs.ts`,
    and add a filename keyword to `COLLECTIONS` in `scripts/extract-catalog-images/extract.py`.
    Updated catalog? Just update `sourceFile`/`year`/`fileName` in `data/catalogs.json`.
 3. `npm run extract-images -- <slug>` to regenerate that collection's gallery images and cover.

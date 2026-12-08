@@ -1,5 +1,5 @@
 import { Resend } from "resend";
-import { COLLECTION_OPTIONS, readFields, validate } from "@/lib/quote";
+import { readFields, validate } from "@/lib/quote";
 import { EMAIL, PHONE } from "@/lib/site";
 
 export const maxDuration = 30;
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   try {
     fd = await request.formData();
   } catch {
-    return json({ ok: false, message: "We couldn't read your enquiry. If you attached a file, it may be too large (max 4 MB)." }, 400);
+    return json({ ok: false, message: "We couldn't read your enquiry. Please try again." }, 400);
   }
 
   // Honeypot: real visitors never fill this hidden field. Pretend success for bots.
@@ -25,9 +25,7 @@ export async function POST(request: Request) {
   }
 
   const fields = readFields(fd);
-  const fileEntry = fd.get("attachment");
-  const file = fileEntry instanceof File && fileEntry.size > 0 ? fileEntry : null;
-  const errors = validate(fields, file);
+  const errors = validate(fields);
   if (Object.keys(errors).length > 0) {
     return json({ ok: false, message: "Please check the highlighted fields.", errors }, 422);
   }
@@ -46,23 +44,13 @@ export async function POST(request: Request) {
   }
 
   const from = process.env.QUOTE_FROM_EMAIL || "Rocoflex Website <onboarding@resend.dev>";
-  const collections =
-    fields.collections
-      .map((v) => COLLECTION_OPTIONS.find((o) => o.value === v)?.label ?? v)
-      .join(", ") || "Not specified";
-
   const rows: [string, string][] = [
-    ["Full name", fields.fullName],
+    ["Name", fields.firstName],
+    ["Surname", fields.lastName],
     ["Company", fields.company],
     ["Email", fields.email],
     ["Phone", fields.phone],
     ["Country", fields.country],
-    ["Collection(s)", collections],
-    ["Product name/code", fields.product],
-    ["Quantity", fields.quantity],
-    ["Required delivery date", fields.deliveryDate],
-    ["Branding/printing needed", fields.branding ? (fields.branding === "yes" ? "Yes" : "No") : ""],
-    ["Attachment", file ? `${file.name} (${Math.round(file.size / 1024)} KB)` : ""],
   ];
 
   const text =
@@ -86,12 +74,9 @@ export async function POST(request: Request) {
       from,
       to: to.split(",").map((s) => s.trim()).filter(Boolean),
       replyTo: fields.email,
-      subject: `Quote request: ${fields.fullName}${fields.company ? ` (${fields.company})` : ""}, ${fields.country}`,
+      subject: `Quote request: ${fields.firstName} ${fields.lastName}${fields.company ? ` (${fields.company})` : ""}, ${fields.country}`,
       text,
       html,
-      attachments: file
-        ? [{ filename: file.name, content: Buffer.from(await file.arrayBuffer()), contentType: file.type || undefined }]
-        : undefined,
     });
     if (error) throw new Error(`${error.name}: ${error.message}`);
   } catch (err) {

@@ -1,13 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type ReactNode } from "react";
-import {
-  ACCEPTED_FILES,
-  COLLECTION_OPTIONS,
-  readFields,
-  validate,
-  type FieldErrors,
-} from "@/lib/quote";
+import { readFields, validate, type FieldErrors } from "@/lib/quote";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "success" } | { kind: "error"; message: string };
 
@@ -29,8 +23,7 @@ export function QuoteForm() {
     e.preventDefault();
     if (status.kind === "sending") return;
     const fd = new FormData(e.currentTarget);
-    const file = fd.get("attachment");
-    const errs = validate(readFields(fd), file instanceof File ? file : null);
+    const errs = validate(readFields(fd));
     setErrors(errs);
     if (Object.keys(errs).length) {
       setStatus({ kind: "error", message: "Please check the highlighted fields." });
@@ -58,11 +51,7 @@ export function QuoteForm() {
       }
       setStatus({
         kind: "error",
-        message:
-          data.message ??
-          (res.status === 413
-            ? "Your attachment is too large. Please send a file under 4 MB."
-            : "Something went wrong. Please try again."),
+        message: data.message ?? "Something went wrong. Please try again.",
       });
     } catch {
       setStatus({ kind: "error", message: "We couldn't reach the server. Please check your connection and try again." });
@@ -102,16 +91,19 @@ export function QuoteForm() {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <Field id={id("fullName")} label="Full name" required error={errors.fullName}>
-          <input id={id("fullName")} name="fullName" type="text" autoComplete="name" required className="field" {...err("fullName")} />
+        <Field id={id("firstName")} label="Name" required error={errors.firstName}>
+          <input id={id("firstName")} name="firstName" type="text" autoComplete="given-name" required className="field" {...err("firstName")} />
         </Field>
-        <Field id={id("company")} label="Company" error={errors.company}>
+        <Field id={id("lastName")} label="Surname" required error={errors.lastName}>
+          <input id={id("lastName")} name="lastName" type="text" autoComplete="family-name" required className="field" {...err("lastName")} />
+        </Field>
+        <Field id={id("company")} label="Company (optional)" error={errors.company}>
           <input id={id("company")} name="company" type="text" autoComplete="organization" className="field" {...err("company")} />
         </Field>
         <Field id={id("email")} label="Email" required error={errors.email}>
           <input id={id("email")} name="email" type="email" autoComplete="email" required className="field" {...err("email")} />
         </Field>
-        <Field id={id("phone")} label="Phone" error={errors.phone}>
+        <Field id={id("phone")} label="Phone (optional)" error={errors.phone}>
           <input id={id("phone")} name="phone" type="tel" autoComplete="tel" className="field" {...err("phone")} />
         </Field>
         <Field id={id("country")} label="Country" required error={errors.country} hint="We'll include shipping to this country in your quote.">
@@ -119,69 +111,8 @@ export function QuoteForm() {
         </Field>
       </div>
 
-      <fieldset aria-describedby={errors.collections ? id("collections-error") : undefined}>
-        <legend className="text-sm font-medium">Collection(s) of interest</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {COLLECTION_OPTIONS.map((o) => (
-            <label
-              key={o.value}
-              className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-ink/15 px-4 text-sm transition-colors has-[:checked]:border-lime has-[:checked]:bg-lime/25 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-olive"
-            >
-              <input type="checkbox" name="collections" value={o.value} className="size-4 accent-olive" />
-              {o.label}
-            </label>
-          ))}
-        </div>
-        <ErrorText id={id("collections-error")} text={errors.collections} />
-      </fieldset>
-
-      <div className="grid gap-6 sm:grid-cols-3">
-        <Field id={id("product")} label="Product name / code" error={errors.product} className="sm:col-span-3">
-          <input id={id("product")} name="product" type="text" placeholder="e.g. BG-SD-571-B" className="field" {...err("product")} />
-        </Field>
-        <Field id={id("quantity")} label="Quantity" error={errors.quantity}>
-          <input id={id("quantity")} name="quantity" type="text" inputMode="numeric" className="field" {...err("quantity")} />
-        </Field>
-        <Field id={id("deliveryDate")} label="Required delivery date" error={errors.deliveryDate}>
-          <input id={id("deliveryDate")} name="deliveryDate" type="date" className="field" {...err("deliveryDate")} />
-        </Field>
-        <fieldset>
-          <legend className="text-sm font-medium">Branding / printing needed?</legend>
-          <div className="mt-2 flex gap-2">
-            {[
-              ["yes", "Yes"],
-              ["no", "No"],
-            ].map(([v, l]) => (
-              <label
-                key={v}
-                className="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-md border border-ink/20 text-sm has-[:checked]:border-lime has-[:checked]:bg-lime/25 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-olive"
-              >
-                <input type="radio" name="branding" value={v} className="size-4 accent-olive" />
-                {l}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      </div>
-
       <Field id={id("message")} label="Message / questions" required error={errors.message}>
         <textarea id={id("message")} name="message" rows={6} required className="field resize-y" {...err("message")} />
-      </Field>
-
-      <Field
-        id={id("attachment")}
-        label="Attach your logo or artwork (optional)"
-        error={errors.attachment}
-        hint="PDF, PNG, JPG, SVG, AI, EPS or ZIP, up to 4 MB."
-      >
-        <input
-          id={id("attachment")}
-          name="attachment"
-          type="file"
-          accept={ACCEPTED_FILES}
-          className="field file:mr-4 file:rounded-full file:border-0 file:bg-cream file:px-4 file:py-1.5 file:text-sm file:text-ink"
-          {...err("attachment")}
-        />
       </Field>
 
       <div aria-live="polite" role="status">
