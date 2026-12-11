@@ -65,7 +65,7 @@ export default function AboutPage() {
       <section aria-labelledby="why-title" className="container-page py-20">
         <p className="eyebrow">Why Rocoflex</p>
         <h2 id="why-title" className="mt-3 text-3xl md:text-4xl">
-          Experience, integrated services, international reach
+          Experience, end-to-end execution, global reach
         </h2>
         <ul className="mt-12 grid gap-10 md:grid-cols-3">
           {WHY.map((w) => (

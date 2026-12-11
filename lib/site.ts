@@ -32,7 +32,15 @@ export const PHONE = {
   href: "tel:+16823248770",
 } as const;
 
-export const PARTNER_LINE = "Proudly partnered with Amrod, South Africa.";
+/**
+ * Supplier blindness: never name suppliers or sourcing partners anywhere on the site.
+ * Describe the capability instead.
+ */
+export const SOURCING = {
+  title: "Global Sourcing & Fulfilment",
+  line: "Sourced, branded and delivered worldwide.",
+  text: "An established international sourcing network lets us brand and deliver merchandise reliably, at any scale, with fulfilment and shipping worldwide.",
+} as const;
 export const SHIPPING_LINE = "We ship internationally.";
 
 export const NAV = [
@@ -63,25 +71,74 @@ export const SERVICES = [
   },
 ] as const;
 
+/** Short list of headline clients (home, about). */
 export const CLIENTS = [
   "Food and Agriculture Organization of the United Nations (FAO)",
-  "Amrod",
-  "Mr. Juicy",
+  "Delta Beverages",
+  "The Coca-Cola Company",
   "Spar",
+] as const;
+
+/** Full client list, grouped by sector, as in the company profile PDF. */
+export const CLIENT_GROUPS = [
+  {
+    title: "International organisations & foundations",
+    clients: [
+      { name: "Food & Agriculture Organization of the UN (FAO)", work: "OPC materials & malaria programme communications" },
+      { name: "UNESCO", work: "HIV & AIDS programme materials" },
+      { name: "United Nations Development Programme (UNDP)", work: "Custom promotional merchandise" },
+      { name: "Friedrich Naumann Foundation", work: "Branded communications & materials" },
+    ],
+  },
+  {
+    title: "Beverage, food & consumer packaging",
+    clients: [
+      { name: "Delta Beverages", work: "Packaging design for Mr. Juicy (RTD) & Mahewu" },
+      { name: "Somerby's", work: "Bottled water & Marks & Spencer export packaging" },
+      { name: "Softex", work: "Full range of tissue product packaging" },
+      { name: "H.I.T", work: "Corporate logo & soy product range packaging" },
+      { name: "Pemcol", work: "Logo design & retail packaging" },
+      { name: "Mama's", work: "Product packaging design" },
+      { name: "Spotless", work: "Logo design & household product packaging" },
+      { name: "Spread Valley", work: "Corporate logo design" },
+    ],
+  },
+  {
+    title: "Corporate, hospitality, retail & logistics",
+    clients: [
+      { name: "The Coca-Cola Company", work: "Custom promotional merchandise" },
+      { name: "Cargill", work: "Corporate & promotional merchandise" },
+      { name: "Meikles Hotel", work: "Branded hospitality & promotional merchandise" },
+      { name: "Stanbic Bank", work: "Corporate branding & promotional support" },
+      { name: "Pioneer Transport", work: "Branded corporate & fleet merchandise" },
+      { name: "Swift", work: "Corporate & promotional merchandise" },
+      { name: "Megapak", work: "Branded promotional merchandise" },
+      { name: "Pelhams", work: "Branded retail & promotional merchandise" },
+      { name: "Spar", work: "Retail branding & promotional support" },
+      { name: "Jaggers", work: "Logo design & retail packaging" },
+    ],
+  },
+  {
+    title: "Educational institutions",
+    clients: [
+      { name: "St. John's College", work: "Custom school & event merchandise" },
+      { name: "Chisipite Senior School", work: "Custom school & event merchandise" },
+    ],
+  },
 ] as const;
 
 export const WHY = [
   {
-    title: "Experience",
-    text: "More than 20 years in business, led by a founder whose design consulting career began in 1992.",
+    title: "Proven experience",
+    text: "Over 20 years in business, led by a Creative Director whose design career began in 1992.",
   },
   {
-    title: "Integrated services",
-    text: "Design, packaging, apparel and merchandise from one studio.",
+    title: "End-to-end execution",
+    text: "Graphic design, packaging, apparel and promotional merchandise managed seamlessly by one studio.",
   },
   {
-    title: "International reach",
-    text: "A US base with continued service to international clients.",
+    title: "Global reach, local base",
+    text: "Headquartered in Fort Worth, Texas, with international sourcing and worldwide shipping.",
   },
 ] as const;
 
