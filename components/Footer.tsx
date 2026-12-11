@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { ContactDetails } from "@/components/ContactDetails";
-import { COMPANY, NAV, SHIPPING_LINE, SOURCING } from "@/lib/site";
+import { COMPANY, NAV, PARTNER_LINE, SHIPPING_LINE, SOURCING } from "@/lib/site";
 import emblem from "@/public/brand/emblem.png";
 
 async function currentYear() {
@@ -36,7 +36,7 @@ export async function Footer() {
         <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr]">
           <div>
             <h2 className="font-sans text-xs font-medium tracking-[0.2em] text-lime uppercase">{SOURCING.title}</h2>
-            <p className="mt-4 max-w-xs font-serif text-2xl leading-snug">{SOURCING.line}</p>
+            <p className="mt-4 max-w-xs font-serif text-2xl leading-snug">{PARTNER_LINE}</p>
             <p className="mt-3 text-sm text-white/60">{SHIPPING_LINE}</p>
           </div>
 

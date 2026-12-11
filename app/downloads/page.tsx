@@ -72,7 +72,7 @@ export default function DownloadsPage() {
             <h2 id="profile-title" className="text-3xl">
               {COMPANY_PROFILE.title}
             </h2>
-            <p className="mt-1 text-sm text-ink-soft">About us, services, founder, clients, why Rocoflex and contact. Updated 2026, PDF, 2 pages.</p>
+            <p className="mt-1 text-sm text-ink-soft">About us, services, founder, clients, why Rocoflex and contact. PDF, 2 pages.</p>
           </div>
           <a href={COMPANY_PROFILE.href} download={COMPANY_PROFILE.fileName} className="btn-primary">
             Download PDF

@@ -32,14 +32,11 @@ export const PHONE = {
   href: "tel:+16823248770",
 } as const;
 
-/**
- * Supplier blindness: never name suppliers or sourcing partners anywhere on the site.
- * Describe the capability instead.
- */
+export const PARTNER_LINE = "Proudly partnered with Amrod, South Africa.";
+
 export const SOURCING = {
   title: "Global Sourcing & Fulfilment",
-  line: "Sourced, branded and delivered worldwide.",
-  text: "An established international sourcing network lets us brand and deliver merchandise reliably, at any scale, with fulfilment and shipping worldwide.",
+  text: "Proudly partnered with Amrod, South Africa, enabling reliable international sourcing and global fulfilment.",
 } as const;
 export const SHIPPING_LINE = "We ship internationally.";
 
