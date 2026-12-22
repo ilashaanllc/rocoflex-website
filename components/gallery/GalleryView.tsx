@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { catalogs, gallery, isCollectionSlug, type CollectionSlug, type GalleryImage } from "@/lib/catalogs";
 import { CatalogDownloadLink } from "@/components/CatalogDownloadLink";
 import { Lightbox } from "./Lightbox";
@@ -25,6 +25,17 @@ const byCollection = new Map<CollectionSlug, GalleryImage[]>(
 export function GalleryView({ active }: { active: Active }) {
   const [open, setOpen] = useState<{ collection: CollectionSlug; index: number } | null>(null);
   const shown = active === "all" ? catalogs : catalogs.filter((c) => c.slug === active);
+
+  // Switching filter while scrolled down: bring the new collection's heading back into view,
+  // just below the sticky bar (offset = scroll-mt on the section).
+  const previous = useRef(active);
+  const first = shown[0].slug;
+  useEffect(() => {
+    if (previous.current === active) return;
+    previous.current = active;
+    const section = document.getElementById(first);
+    if (section && section.getBoundingClientRect().top < 144) section.scrollIntoView();
+  }, [active, first]);
 
   return (
     <div className="container-page pb-10 md:pb-14">
@@ -59,7 +70,7 @@ export function GalleryView({ active }: { active: Active }) {
         const visible = active === "all" ? items.slice(0, PREVIEW_COUNT) : items;
         const firstSection = c.slug === shown[0].slug;
         return (
-          <section key={c.slug} aria-labelledby={`h-${c.slug}`} className="mt-16 first-of-type:mt-10 md:mt-24">
+          <section key={c.slug} aria-labelledby={`h-${c.slug}`} id={c.slug} className="mt-16 scroll-mt-36 first-of-type:mt-10 md:mt-24 md:scroll-mt-40">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <h2 id={`h-${c.slug}`} className="text-4xl md:text-5xl">

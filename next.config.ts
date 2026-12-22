@@ -21,6 +21,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Links to the first version of the company profile now open the current one.
+  async redirects() {
+    return [
+      {
+        source: "/downloads/rocoflex-company-profile.pdf",
+        destination: "/downloads/Rocoflex-Company-Profile-v2.pdf",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {

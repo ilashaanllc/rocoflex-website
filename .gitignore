@@ -44,5 +44,5 @@ next-env.d.ts
 # Original client files: catalogs are hosted on Vercel Blob, never committed
 /Catalogs/
 *.pdf
-!/public/downloads/rocoflex-company-profile.pdf
+!/public/downloads/Rocoflex-Company-Profile-v2.pdf
 __pycache__/

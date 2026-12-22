@@ -16,7 +16,7 @@ export default function AboutPage() {
     <>
       <PageHeader eyebrow="About us" image={SHOWCASE.about} title="Over two decades of helping brands look their best">
         <p>
-          Rocoflex is a design studio founded in Harare, Zimbabwe in 2004, specialising in graphic
+          Rocoflex is a design studio founded in Harare, Zimbabwe in 2004, specializing in graphic
           design, packaging, corporate wear and corporate gifts. As of 2026 we are based in Fort Worth,
           Texas, and continue to serve clients internationally.
         </p>
@@ -46,7 +46,7 @@ export default function AboutPage() {
           <div>
             <p className="eyebrow">Selected clients</p>
             <h2 id="clients-title" className="mt-3 text-3xl md:text-4xl">
-              Trusted by organisations large and small
+              Trusted by organizations large and small
             </h2>
           </div>
           <div>

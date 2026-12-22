@@ -24,7 +24,7 @@ export default function HomePage() {
               Design, packaging &amp; merchandise that <em className="text-olive-ink">carry your brand</em>.
             </h1>
             <p className="mt-7 max-w-lg text-lg leading-relaxed text-ink-soft">
-              Over 20 years of experience helping organisations present their brands clearly and
+              Over 20 years of experience helping organizations present their brands clearly and
               consistently, from design to the finished product.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
