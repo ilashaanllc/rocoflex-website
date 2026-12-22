@@ -4,7 +4,7 @@
  */
 
 /** Used for every mailto: link. */
-export const EMAIL = "info@rocoflex.com";
+export const EMAIL = "info@rocoflexusa.com";
 
 export const COMPANY = {
   name: "Rocoflex",

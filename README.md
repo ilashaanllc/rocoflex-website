@@ -22,7 +22,7 @@ Checks: `npm run lint`, `npm run typecheck`, `npm run build`.
 | `QUOTE_TO_EMAIL` | Quote form | Recipient(s), comma-separated. |
 | `QUOTE_FROM_EMAIL` | Quote form (optional) | Sender on a domain verified in Resend. Defaults to `onboarding@resend.dev`, which only delivers to your own Resend account email. |
 | `BLOB_READ_WRITE_TOKEN` | `npm run upload-catalogs` only | Vercel Blob store token. Not needed by the running site. |
-| `NEXT_PUBLIC_SITE_URL` | SEO (optional) | e.g. `https://www.rocoflex.com`. Defaults to the Vercel production URL. |
+| `NEXT_PUBLIC_SITE_URL` | SEO (optional) | e.g. `https://www.rocoflexusa.com`. Defaults to the Vercel production URL. |
 
 ## Deploy to Vercel
 
@@ -91,4 +91,4 @@ to `public/brand/logo-wordmark.svg`.
 ## Content
 
 Company details live in `lib/site.ts`. The email
-(`info@rocoflex.com`) is set there too and updates everywhere. Do not name suppliers on the site.
+(`info@rocoflexusa.com`) is set there too and updates everywhere. Do not name suppliers on the site.
