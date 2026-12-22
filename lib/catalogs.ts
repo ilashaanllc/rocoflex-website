@@ -76,7 +76,6 @@ export const SHOWCASE = {
     milestone: "milestone-p43-1-clean",
   } satisfies Record<CollectionSlug, string>,
   founder: "andy-cartwright-p57-1",
-  about: "andy-cartwright-p63-1",
   quote: "andy-cartwright-p58-1",
   profile: "andy-cartwright-p60-1",
 } as const;
