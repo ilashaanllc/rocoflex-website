@@ -45,6 +45,9 @@ Vercel's static file limit). They are uploaded unmodified to Vercel Blob:
 Files are stored as e.g. `rocoflex-milestone-collection-2027.pdf`, with a 1-year cache and multipart
 upload. The saved URL is Blob's `downloadUrl`, served with `Content-Disposition: attachment`.
 
+**Exception:** the Andy Cartwright catalog is served from `public/downloads/`. It is a copy of the
+original with the supplier's product links removed; do not re-upload the original.
+
 **Switching host (e.g. Cloudflare R2):** upload the files there and replace the `url` values in
 `data/catalogs.json`. Nothing else changes.
 

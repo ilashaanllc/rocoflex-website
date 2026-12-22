@@ -45,4 +45,5 @@ next-env.d.ts
 /Catalogs/
 *.pdf
 !/public/downloads/Rocoflex-Company-Profile-v2.pdf
+!/public/downloads/rocoflex-andy-cartwright-collection-2026-2027-v2.pdf
 __pycache__/
