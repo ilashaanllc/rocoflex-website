@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { NAV } from "@/lib/site";
-import wordmark from "@/public/brand/logo-wordmark.png";
+import wordmark from "@/public/brand/logo-wordmark.svg";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -33,7 +33,7 @@ export function Header() {
             src={wordmark}
             alt="Rocoflex Design Studio"
             preload
-            sizes="140px"
+            unoptimized
             className="h-10 w-auto md:h-12"
           />
         </Link>

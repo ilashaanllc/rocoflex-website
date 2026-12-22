@@ -51,11 +51,11 @@ export function formatBytes(bytes: number): string {
 
 export const COMPANY_PROFILE = {
   title: "Rocoflex Company Profile",
-  href: "/downloads/rocoflex-company-profile.pdf",
-  fileName: "rocoflex-company-profile.pdf",
+  href: "/downloads/Rocoflex-Company-Profile-v2.pdf",
+  fileName: "Rocoflex-Company-Profile-v2.pdf",
 } as const;
 
-/** Look up a gallery image by slug (e.g. "milestone-p43-1"). Throws at build time if it was removed. */
+/** Look up a gallery image by slug (e.g. "milestone-p43-1-clean"). Throws at build time if it was removed. */
 export function galleryImage(slug: string): GalleryImage {
   const img = gallery.find((g) => g.slug === slug);
   if (!img) throw new Error(`Gallery image "${slug}" not found in data/gallery.json`);
@@ -72,11 +72,10 @@ export const SHOWCASE = {
   collections: {
     "alex-varga": "alex-varga-p46-1",
     "andy-cartwright": "andy-cartwright-p47-1",
-    "colour-pop": "colour-pop-p04-1",
-    milestone: "milestone-p43-1",
+    "colour-pop": "colour-pop-p04-1-clean",
+    milestone: "milestone-p43-1-clean",
   } satisfies Record<CollectionSlug, string>,
   founder: "andy-cartwright-p57-1",
-  about: "andy-cartwright-p63-1",
   quote: "andy-cartwright-p58-1",
   profile: "andy-cartwright-p60-1",
 } as const;

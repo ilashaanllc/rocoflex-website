@@ -29,9 +29,9 @@ const TIMELINE = [
 
 /** Service descriptions as worded in the company profile PDF. */
 const PROFILE_SERVICES = [
-  { title: "Graphic design", text: "Strategic visual identities, logos and brand guidelines that make your business instantly recognisable." },
+  { title: "Graphic design", text: "Strategic visual identities, logos and brand guidelines that make your business instantly recognizable." },
   { title: "Packaging design", text: "Custom retail and consumer product packaging crafted to stand out on the shelf with purpose and appeal." },
-  { title: "Corporate wear", text: "High-quality branded apparel that helps your team represent your organisation with pride." },
+  { title: "Corporate wear", text: "High-quality branded apparel that helps your team represent your organization with pride." },
   { title: "Corporate gifts & promotional merchandise", text: "Curated, custom-branded merchandise for client gifting, staff milestones, events and awareness campaigns." },
 ] as const;
 
@@ -89,8 +89,8 @@ export default function CompanyProfilePage() {
               </p>
               <p>
                 Founded in Harare, Zimbabwe in {COMPANY.founded}, {COMPANY.fullName} brings more than two
-                decades of experience helping organisations present their brands clearly and
-                consistently. We specialise in graphic design, custom retail packaging, corporate apparel
+                decades of experience helping organizations present their brands clearly and
+                consistently. We specialize in graphic design, custom retail packaging, corporate apparel
                 and promotional merchandise, handling the creative and production process under one roof
                 so your brand looks cohesive everywhere it appears.
               </p>

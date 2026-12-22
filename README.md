@@ -45,6 +45,9 @@ Vercel's static file limit). They are uploaded unmodified to Vercel Blob:
 Files are stored as e.g. `rocoflex-milestone-collection-2027.pdf`, with a 1-year cache and multipart
 upload. The saved URL is Blob's `downloadUrl`, served with `Content-Disposition: attachment`.
 
+**Exception:** the Andy Cartwright catalog is served from `public/downloads/`. It is a copy of the
+original with the supplier's product links removed; do not re-upload the original.
+
 **Switching host (e.g. Cloudflare R2):** upload the files there and replace the `url` values in
 `data/catalogs.json`. Nothing else changes.
 
@@ -56,7 +59,7 @@ upload. The saved URL is Blob's `downloadUrl`, served with `Content-Disposition:
    and add a filename keyword to `COLLECTIONS` in `scripts/extract-catalog-images/extract.py`.
    Updated catalog? Just update `sourceFile`/`year`/`fileName` in `data/catalogs.json`.
 3. `npm run extract-images -- <slug>` to regenerate that collection's gallery images and cover.
-4. Review `public/gallery/<slug>/`, add unwanted images to `scripts/extract-catalog-images/curation.json`, re-run.
+4. Update that collection in `clean.json` and run `clean.py` (see below). Review `public/gallery/<slug>/`, add unwanted images to `scripts/extract-catalog-images/curation.json`, re-run.
 5. `npm run upload-catalogs -- <slug>`, then commit and deploy.
 
 ## Gallery images
@@ -74,13 +77,18 @@ upload. The saved URL is Blob's `downloadUrl`, served with `Content-Disposition:
 Alt text uses the product name and code from the PDF text where available
 (Andy Cartwright, Milestone). Otherwise it is "<Collection> product, page N".
 
+Then run `python scripts/extract-catalog-images/clean.py`. Following `clean.json`, it drops
+spec-sheet pages, joins double-page photos and crops away frames, spec panels and captions.
+Run it every time after `extract-images`; the site uses the resulting `-clean` images.
+
 ## Logo and icons
 
 `python scripts/brand/make-logo.py` rebuilds `public/brand/*.png` (transparent logo, wordmark,
 emblem), `app/icon.png`, `app/favicon.ico`, `app/apple-icon.png` and `public/og-image.png`
-from `Logo Final.jpg`.
+from `Logo Final.jpg`. `python scripts/brand/make-wordmark-svg.py` traces the header logo
+to `public/brand/logo-wordmark.svg`.
 
 ## Content
 
-Company details live in `lib/site.ts`. **`EMAIL` is a placeholder (`info@rocoflex.com`)**:
-no email address appears in the source files. Replace it there and it updates everywhere.
+Company details live in `lib/site.ts`. The email
+(`info@rocoflex.com`) is set there too and updates everywhere. Do not name suppliers on the site.

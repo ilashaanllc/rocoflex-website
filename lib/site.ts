@@ -3,8 +3,7 @@
  * Content comes from Rocoflex_Company_Profile.pdf and the business card image.
  */
 
-// TODO: PLACEHOLDER. No email address appears in any source file.
-// Replace with the real company email before launch; it is used for every mailto: link.
+/** Used for every mailto: link. */
 export const EMAIL = "info@rocoflex.com";
 
 export const COMPANY = {
@@ -32,11 +31,11 @@ export const PHONE = {
   href: "tel:+16823248770",
 } as const;
 
-export const PARTNER_LINE = "Proudly partnered with Amrod, South Africa.";
-
+/** Client request: never name suppliers or sourcing partners anywhere on the site or in the PDFs. */
 export const SOURCING = {
-  title: "Global Sourcing & Fulfilment",
-  text: "Proudly partnered with Amrod, South Africa, enabling reliable international sourcing and global fulfilment.",
+  title: "Global Sourcing & Fulfillment",
+  line: "Global sourcing & international shipping",
+  text: "An established international sourcing network lets us brand and deliver merchandise reliably, at any scale, with fulfillment and shipping worldwide.",
 } as const;
 export const SHIPPING_LINE = "We ship internationally.";
 
@@ -52,7 +51,7 @@ export const NAV = [
 export const SERVICES = [
   {
     title: "Graphic design",
-    text: "Creative design that gives brands a clear and recognisable identity.",
+    text: "Creative design that gives brands a clear and recognizable identity.",
   },
   {
     title: "Packaging",
@@ -60,7 +59,7 @@ export const SERVICES = [
   },
   {
     title: "Corporate wear",
-    text: "Branded apparel that helps teams represent their organisation with pride.",
+    text: "Branded apparel that helps teams represent their organization with pride.",
   },
   {
     title: "Corporate gifts & promotional merchandise",
@@ -79,10 +78,10 @@ export const CLIENTS = [
 /** Full client list, grouped by sector, as in the company profile PDF. */
 export const CLIENT_GROUPS = [
   {
-    title: "International organisations & foundations",
+    title: "International organizations & foundations",
     clients: [
-      { name: "Food & Agriculture Organization of the UN (FAO)", work: "OPC materials & malaria programme communications" },
-      { name: "UNESCO", work: "HIV & AIDS programme materials" },
+      { name: "Food & Agriculture Organization of the UN (FAO)", work: "OPC materials & malaria program communications" },
+      { name: "UNESCO", work: "HIV & AIDS program materials" },
       { name: "United Nations Development Programme (UNDP)", work: "Custom promotional merchandise" },
       { name: "Friedrich Naumann Foundation", work: "Branded communications & materials" },
     ],
@@ -120,6 +119,8 @@ export const CLIENT_GROUPS = [
     clients: [
       { name: "St. John's College", work: "Custom school & event merchandise" },
       { name: "Chisipite Senior School", work: "Custom school & event merchandise" },
+      { name: "Bishopslea Preparatory School", work: "Custom school & event merchandise" },
+      { name: "Hellenic School", work: "Branded fleeces & lanyards" },
     ],
   },
 ] as const;
